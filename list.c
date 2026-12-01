@@ -54,29 +54,29 @@ void l_push_front(List *p, int x)
   pos болон түүнээс хойшхи элементүүд нэг байрлал ухарна.
   Тухайн байрлал List-ийн сүүлийн индексээс их бол төгсгөлд орно.
  */
+
 void l_insert(List *p, int x, int pos)
 {
-	    // Ehleld oruulah
+    if (pos < 0)
+        return;
+
     if (pos == 0) {
         l_push_front(p, x);
         return;
     }
 
-    // Bairlal buruu bol suuld oruulah
-    if (pos < 0 || pos >= p->len) {
+    if (pos >= p->len) {
         l_push_back(p, x);
         return;
     }
 
     Elm *newNode = (Elm *)malloc(sizeof(Elm));
 
-    if (newNode == NULL) {
+    if (newNode == NULL)
         return;
-    }
 
     Elm *temp = p->head;
 
-    // Oruulah bairlaliin umnuh element ruu ochno
     for (int i = 0; i < pos - 1; i++) {
         temp = temp->next;
     }
@@ -87,6 +87,7 @@ void l_insert(List *p, int x, int pos)
 
     p->len++;
 }
+
 
 /*
   p-ийн зааж буй List-н эхлэлээс гаргана.
